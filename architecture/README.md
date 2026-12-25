@@ -1,3 +1,7 @@
+Apache OFBiz Cookbook by Ruth Hoffman
+
+https://cwiki.apache.org/confluence/spaces/OFBIZ/pages/6553969/OFBiz+Tutorial+-+A+Beginners+Development+Guide#OFBizTutorialABeginnersDevelopmentGuide-CreateYourFirstApplication(HelloWorld...)
+
 [back](../README.md)
 
 [1](1.md)
@@ -5,6 +9,74 @@
 [3](3.md)
 [4](4.md)
 [5](5.md)
+[6](6.md)
+[flowable](flowable1.md)
+
+```text
+src/main/java/com/example/invoice
+│
+├── InvoiceApplication.java
+│
+├── domain
+│   │
+│   ├── model
+│   │   │
+│   │   └── invoice
+│   │       ├── Invoice.java
+│   │       ├── InvoiceItem.java
+│   │       ├── InvoiceStatus.java
+│   │       │
+│   │       ├── valueobject
+│   │       │   ├── Money.java
+│   │       │   └── InvoiceNumber.java
+│   │       │
+│   │       ├── event
+│   │       │   ├── InvoiceCreatedEvent.java
+│   │       │   └── InvoiceIssuedEvent.java
+│   │       │
+│   │       └── service
+│   │           └── InvoiceDomainService.java
+│   │
+│   ├── repository
+│   │   └── InvoiceRepository.java
+│   │
+│   └── exception
+│       ├── InvalidInvoiceException.java
+│       └── InvoiceAlreadyPaidException.java
+│
+├── application
+│   │
+│   ├── invoice
+│   │   ├── CreateInvoiceUseCase.java
+│   │   ├── UpdateInvoiceUseCase.java
+│   │   ├── IssueInvoiceUseCase.java
+│   │   ├── PayInvoiceUseCase.java
+│   │   └── GetInvoiceUseCase.java
+│   │
+│   └── service
+│       └── InvoiceApplicationService.java
+│
+├── adapter
+│   │
+│   ├── in
+│   │   └── web
+│   │       └── invoice
+│   │           ├── InvoiceController.java
+│   │           ├── InvoiceRequest.java
+│   │           └── InvoiceResponse.java
+│   │
+│   └── out
+│       └── persistence
+│           └── invoice
+│               ├── InvoiceJpaEntity.java
+│               ├── InvoiceItemJpaEntity.java
+│               ├── InvoiceJpaRepository.java
+│               ├── InvoicePersistenceMapper.java
+│               └── InvoicePersistenceAdapter.java
+│
+└── config
+    └── BeanConfiguration.java
+```
 
 For a real Spring Boot application, I would probably use something like:
 

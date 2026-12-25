@@ -27,3 +27,33 @@
 [LLM](./LLM/README.md)
 
 [ESP32](./esp32/README.md)
+
+```bash
+sudo nethogs
+
+kill -9 <PID>
+
+
+sudo nethogs -t wlo1 > ~/nethogs.log
+
+```
+
+```bash
+snap changes
+
+sudo snap set system refresh.timer=08:00-09:00
+
+snap get system refresh.timer
+
+sudo snap refresh --hold
+
+sudo snap refresh --unhold
+
+sudo snap refresh
+
+systemctl status apt-daily.timer apt-daily-upgrade.timer
+
+sudo systemctl stop apt-daily.timer apt-daily-upgrade.timer
+
+sudo systemctl start apt-daily.timer apt-daily-upgrade.timer
+```
